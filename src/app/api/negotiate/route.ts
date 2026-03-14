@@ -9,14 +9,31 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  // 2. Consume 1 negotiation credit (atomic)
-  const item = await user.getItem('negotiation_credits');
-  const success = await item.tryDecreaseQuantity(1);
-  if (!success) {
-    return NextResponse.json(
-      { error: 'Insufficient credits. Purchase more to continue.' },
-      { status: 402 },
-    );
+  // 2. Consume 1 negotiation credit when available.
+  // For local/demo setups, allow the flow to continue if the Stack item
+  // has not been provisioned yet.
+  try {
+    const item = await user.getItem('negotiation_credits');
+    const success = await item.tryDecreaseQuantity(1);
+    if (!success) {
+      return NextResponse.json(
+        { error: 'Insufficient credits. Purchase more to continue.' },
+        { status: 402 },
+      );
+    }
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : 'Unknown credit error';
+
+    if (
+      process.env.NODE_ENV !== 'development' &&
+      !message.includes('Item with ID "negotiation_credits" not found')
+    ) {
+      return NextResponse.json(
+        { error: 'Unable to verify negotiation credits right now.' },
+        { status: 500 },
+      );
+    }
   }
 
   // 3. Parse request

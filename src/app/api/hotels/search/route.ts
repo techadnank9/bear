@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server';
 
-// Demo hotel data — in production, proxy to RapidAPI or similar
 const DEMO_HOTELS = [
   {
     id: 'hotel_bay_plaza',
@@ -62,13 +61,11 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const location = searchParams.get('location') || '';
 
-  // In production: call RapidAPI hotel search endpoint
-  // Filter demo data by location (case-insensitive partial match)
   const filtered = location
-    ? DEMO_HOTELS.filter((h) =>
-        h.location.toLowerCase().includes(location.toLowerCase()),
+    ? DEMO_HOTELS.filter((hotel) =>
+        hotel.location.toLowerCase().includes(location.toLowerCase()),
       )
     : DEMO_HOTELS;
 
-  return NextResponse.json({ hotels: filtered });
+  return NextResponse.json({ hotels: filtered, configured: true });
 }

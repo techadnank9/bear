@@ -27,18 +27,18 @@ export function HotelCard({ hotel, onNegotiate }: HotelCardProps) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className='overflow-hidden rounded-xl border border-gray-200 bg-white'>
-      <div className='aspect-[16/9] bg-gray-100'>
+    <div className='overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm'>
+      <div className='aspect-[16/10] bg-gray-100'>
         <img
           src={hotel.image}
           alt={hotel.name}
           className='h-full w-full object-cover'
         />
       </div>
-      <div className='p-5'>
+      <div className='p-4'>
         <div className='flex items-start justify-between'>
           <div>
-            <h3 className='text-lg font-semibold text-gray-900'>
+            <h3 className='text-base font-semibold text-gray-900'>
               {hotel.name}
             </h3>
             <p className='text-sm text-gray-500'>{hotel.location}</p>
@@ -48,7 +48,7 @@ export function HotelCard({ hotel, onNegotiate }: HotelCardProps) {
           </div>
         </div>
 
-        <div className='mt-4'>
+        <div className='mt-3'>
           <button
             onClick={() => setExpanded(!expanded)}
             className='text-sm font-medium text-blue-600 hover:text-blue-800'
@@ -61,7 +61,7 @@ export function HotelCard({ hotel, onNegotiate }: HotelCardProps) {
               {hotel.prices.map((p) => (
                 <div
                   key={p.source}
-                  className='flex items-center justify-between rounded-lg bg-gray-50 px-3 py-2 text-sm'
+                  className='flex items-center justify-between rounded-lg bg-gray-50 px-3 py-1.5 text-sm'
                 >
                   <span className='text-gray-600'>{p.source}</span>
                   <span
@@ -79,17 +79,17 @@ export function HotelCard({ hotel, onNegotiate }: HotelCardProps) {
           )}
         </div>
 
-        <div className='mt-4 flex items-center justify-between'>
+        <div className='mt-4 flex items-center justify-between gap-3'>
           <div>
             <span className='text-sm text-gray-500'>From </span>
-            <span className='text-xl font-bold text-gray-900'>
+            <span className='text-lg font-bold text-gray-900'>
               ${lowestPrice}
             </span>
             <span className='text-sm text-gray-500'> /night</span>
           </div>
           <button
             onClick={() => onNegotiate(hotel)}
-            className='rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700'
+            className='rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700'
           >
             Negotiate Price
           </button>

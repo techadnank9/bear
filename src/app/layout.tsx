@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Suspense } from 'react';
 import { StackProvider, StackTheme } from '@stackframe/stack';
 import { stackClientApp } from '@/stack/client';
 import { Navbar } from '@/components/Navbar';
@@ -33,7 +34,9 @@ export default function RootLayout({
       >
         <StackProvider app={stackClientApp}>
           <StackTheme>
-            <Navbar />
+            <Suspense fallback={null}>
+              <Navbar />
+            </Suspense>
             <main>{children}</main>
           </StackTheme>
         </StackProvider>
